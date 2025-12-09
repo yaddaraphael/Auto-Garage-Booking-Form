@@ -1,0 +1,344 @@
+:root {
+    --garage-green: rgb(75, 176, 72);
+}
+
+/* Success message after redirect */
+.garage-success-message {
+    background: #e7f7ea;
+    border: 1px solid var(--garage-green);
+    color: #155724;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* Trigger button */
+
+.auto-garage-btn,
+.auto-garage-trigger {
+    padding: 14px 37px;
+    border-radius: 28px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: var(--garage-green);
+    color: #fff;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.auto-garage-btn:hover,
+.auto-garage-trigger:hover {
+    background: #000000;
+    color: #fff;
+}
+
+/* Modal */
+
+.auto-garage-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auto-garage-modal.is-open {
+    display: flex;
+}
+
+.auto-garage-modal-inner {
+    background: #f5f6fa;
+    max-width: 720px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 26px 30px 30px;
+    position: relative;
+    box-shadow: 0 0 24px rgba(0,0,0,0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.auto-garage-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Steps */
+
+.garage-step h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #111827;
+}
+
+.garage-step h3 {
+    margin-top: 24px;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+/* Service cards */
+
+.garage-service-radio {
+    display: none;
+}
+
+.garage-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.garage-service-card {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid #d0d4e0;
+    cursor: pointer;
+    color: #000000;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.garage-service-card:hover {
+    border-color: var(--garage-green);
+    box-shadow: 0 0 0 1px var(--garage-green);
+    background-color: #f8fff8;
+}
+
+.garage-service-title {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.garage-service-sub {
+    font-size: 12px;
+    color: #555;
+}
+
+/* Selected card state */
+.garage-service-radio:checked + .garage-service-card {
+    border-color: var(--garage-green);
+    box-shadow: 0 0 0 1px var(--garage-green);
+    background-color: #f8fff8;
+}
+
+.garage-service-icon {
+    font-size: 22px;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+/* Inputs */
+
+.garage-field {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #111827;
+}
+
+.garage-field input,
+.garage-field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #cfd2dc;
+    margin-top: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.garage-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.garage-help-text {
+    display: block;
+    font-size: 11px;
+    color: #7a7e8f;
+    margin-top: 2px;
+}
+
+/* Columns */
+
+.garage-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+    .garage-services-grid {
+        grid-template-columns: 1fr;
+    }
+    .garage-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dropoff / pickup pills */
+
+.garage-toggle {
+    margin-bottom: 16px;
+}
+
+.garage-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.garage-pill input {
+    display: none;
+}
+
+.garage-pill span {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #cfd2dc;
+    background: #ffffff;
+    font-size: 14px;
+    color: #111827;
+}
+
+.garage-pill input:checked + span {
+    background: var(--garage-green);
+    color: #ffffff;
+    border-color: var(--garage-green);
+}
+
+/* Footer buttons */
+
+.garage-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.garage-footer button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.garage-footer button.garage-primary {
+    background: var(--garage-green);
+    color: #fff;
+}
+
+.garage-footer button:not(.garage-primary) {
+    background: #e4e6f0;
+    color: #333;
+}
+
+/* Summary */
+
+.garage-summary-box {
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #d0d4e0;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.garage-summary-box p {
+    margin: 4px 0;
+}
+
+/* ----------------------------------------------------------
+   ADMIN SETTINGS PAGE STYLES
+   Scoped with .garage-settings-page so they only affect
+   Settings → Auto Garage Booking
+   ------------------------------------------------------- */
+
+.garage-settings-page h1 {
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.garage-settings-page > p {
+    max-width: 700px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+/* Card-style container for the form table */
+.garage-settings-page .form-table {
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    padding: 16px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.garage-settings-page .form-table th {
+    width: 260px;
+    padding: 12px 16px;
+    vertical-align: top;
+    font-weight: 600;
+    color: #111827;
+}
+
+.garage-settings-page .form-table td {
+    padding: 12px 16px;
+}
+
+/* Inputs on settings page */
+.garage-settings-page input.regular-text {
+    max-width: 360px;
+    border-radius: 4px;
+    border: 1px solid #cfd2dc;
+    padding: 8px 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.garage-settings-page input.regular-text:focus {
+    outline: none;
+    border-color: var(--garage-green);
+    box-shadow: 0 0 0 1px var(--garage-green);
+}
+
+/* Description text */
+.garage-settings-page .description {
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Save button */
+.garage-settings-page .button-primary {
+    background: var(--garage-green);
+    border-color: var(--garage-green);
+    box-shadow: none;
+}
+
+.garage-settings-page .button-primary:hover {
+    background: #000000;
+    border-color: #000000;
+}
