@@ -2,6 +2,8 @@ jQuery(function ($) {
     const modal = $('#auto-garage-modal');
     const steps = $('.garage-step');
     const form  = $('#auto-garage-booking-form');
+    const submitButton = $('#garage-submit');
+    let isSubmitting = false;
 
     function showStep(step) {
         steps.hide();
@@ -15,12 +17,19 @@ jQuery(function ($) {
     }
 
     function openModal() {
+        isSubmitting = false;
+
         // Reset form when modal opens (clean start)
         if (form.length && form[0]) {
             form[0].reset();
         }
 
         $('.garage-service-error').text('');
+        submitButton
+            .prop('disabled', false)
+            .removeClass('is-loading')
+            .text('Confirm Appointment');
+        form.attr('aria-busy', 'false');
 
         modal.addClass('is-open').attr('aria-hidden', 'false');
         showStep(1);
@@ -60,6 +69,20 @@ jQuery(function ($) {
 
     $(document).on('change', 'input[name="service"]', function () {
         $('.garage-service-error').text('');
+    });
+
+    form.on('submit', function (e) {
+        if (isSubmitting) {
+            e.preventDefault();
+            return;
+        }
+
+        isSubmitting = true;
+        submitButton
+            .prop('disabled', true)
+            .addClass('is-loading')
+            .text('Booking...');
+        form.attr('aria-busy', 'true');
     });
 
     // Back Step Handler

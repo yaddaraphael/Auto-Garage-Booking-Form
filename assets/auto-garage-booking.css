@@ -41,7 +41,7 @@
     position: fixed;
     inset: 0;
     background: rgba(0,0,0,0.6);
-    z-index: 9999;
+    z-index: 2147483000;
     align-items: center;
     justify-content: center;
     padding: 20px;
@@ -66,13 +66,22 @@
 
 .auto-garage-close {
     position: absolute;
-    top: 8px;
-    right: 10px;
-    border: none;
-    background: transparent;
-    font-size: 26px;
+    top: 7px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #d7dbe5;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111827;
+    font-size: 24px;
     line-height: 1;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Steps */
@@ -81,6 +90,7 @@
     margin-top: 0;
     margin-bottom: 12px;
     color: #111827;
+    padding-right: 38px;
 }
 
 .garage-step h3 {
@@ -220,11 +230,103 @@
 }
 
 @media (max-width: 640px) {
+    .auto-garage-modal {
+        align-items: flex-start;
+        padding: 8px;
+        padding-top: max(8px, env(safe-area-inset-top));
+    }
+
+    .auto-garage-modal-inner {
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        padding: 12px 12px 14px;
+        border-radius: 8px;
+    }
+
+    .auto-garage-close {
+        top: 6px;
+        right: 6px;
+        width: 30px;
+        height: 30px;
+        font-size: 21px;
+    }
+
+    .garage-step h2 {
+        margin-bottom: 8px;
+        padding-right: 34px;
+        font-size: 18px;
+        line-height: 1.2;
+    }
+
+    .garage-step h3 {
+        margin: 8px 0 4px;
+        font-size: 13px;
+        line-height: 1.2;
+    }
+
+    .garage-required-note {
+        margin: -5px 0 7px;
+        font-size: 10px;
+    }
+
     .garage-services-grid {
         grid-template-columns: 1fr;
+        gap: 4px;
+        margin-bottom: 7px;
     }
+
+    .garage-service-card {
+        gap: 7px;
+        padding: 5px 7px;
+        align-items: center;
+    }
+
+    .garage-service-icon {
+        font-size: 18px;
+        margin-top: 0;
+    }
+
+    .garage-service-title {
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+
+    .garage-service-sub {
+        display: none;
+    }
+
+    .garage-service-error {
+        min-height: 16px;
+        margin: -3px 0 2px;
+        font-size: 11px;
+    }
+
     .garage-columns {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 1px;
+    }
+
+    .garage-field {
+        margin-bottom: 4px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .garage-field input,
+    .garage-field textarea {
+        margin-top: 2px;
+        padding: 5px 6px;
+        font-size: 12px;
+    }
+
+    .garage-field textarea {
+        min-height: 38px;
+    }
+
+    .garage-help-text {
+        display: none;
     }
 
     .garage-vehicle-columns {
@@ -254,9 +356,43 @@
     color: #fff;
 }
 
+.garage-footer button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.garage-footer button.is-loading::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 7px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: garage-spin 0.7s linear infinite;
+}
+
+@keyframes garage-spin {
+    to { transform: rotate(360deg); }
+}
+
 .garage-footer button:not(.garage-primary) {
     background: #e4e6f0;
     color: #333;
+}
+
+@media (max-width: 640px) {
+    .garage-footer {
+        gap: 6px;
+        margin-top: 5px;
+    }
+
+    .garage-footer button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
 }
 
 /* Summary */

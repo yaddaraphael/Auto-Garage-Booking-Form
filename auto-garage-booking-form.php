@@ -2,7 +2,7 @@
 /*
 Plugin Name: Auto Garage Booking Form
 Description: Popup step-by-step booking form for an auto garage (Arvid's).
-Version: 1.3.0
+Version: 1.4.0
 Author: Yadda
 */
 
@@ -40,7 +40,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-css',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.css',
             [],
-            '1.3.0'
+            '1.4.0'
         );
 
         // JS
@@ -48,7 +48,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-js',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.js',
             ['jquery'],
-            '1.3.0',
+            '1.4.0',
             true
         );
     }
@@ -77,7 +77,7 @@ class Auto_Garage_Booking_Form {
         <!-- MODAL -->
         <div id="auto-garage-modal" class="auto-garage-modal" aria-hidden="true">
             <div class="auto-garage-modal-inner">
-                <button class="auto-garage-close" type="button">&times;</button>
+                <button class="auto-garage-close" type="button" aria-label="Close booking form">&times;</button>
 
                 <!-- FORM -->
                 <form id="auto-garage-booking-form" method="post" action="<?php echo $action_url; ?>">
@@ -113,22 +113,6 @@ class Auto_Garage_Booking_Form {
                                 <span class="garage-service-sub">Vehicle safety & ICBC inspection services</span>
                             </label>
 
-                            <!-- Exhaust Systems -->
-                            <input type="radio" id="service-exhaust" name="service" value="Exhaust Systems" class="garage-service-radio" required>
-                            <label for="service-exhaust" class="garage-service-card">
-                                <span class="garage-service-icon dashicons dashicons-admin-network"></span>
-                                <span class="garage-service-title">Exhaust Systems</span>
-                                <span class="garage-service-sub">Exhaust repairs, mufflers, catalytic converters</span>
-                            </label>
-
-                            <!-- Oil n Lube Services -->
-                            <input type="radio" id="service-oil" name="service" value="Oil n Lube Services" class="garage-service-radio" required>
-                            <label for="service-oil" class="garage-service-card">
-                                <span class="garage-service-icon dashicons dashicons-admin-tools"></span>
-                                <span class="garage-service-title">Oil n Lube Services</span>
-                                <span class="garage-service-sub">Oil & filter changes, basic lube service</span>
-                            </label>
-
                             <!-- Scheduled Maintenance & Tune Up -->
                             <input type="radio" id="service-sched" name="service" value="Scheduled Maintenance & Tune Up" class="garage-service-radio" required>
                             <label for="service-sched" class="garage-service-card">
@@ -143,22 +127,6 @@ class Auto_Garage_Booking_Form {
                                 <span class="garage-service-icon dashicons dashicons-hammer"></span>
                                 <span class="garage-service-title">Engines and Transmissions</span>
                                 <span class="garage-service-sub">Engine diagnostics, repairs & transmission work</span>
-                            </label>
-
-                            <!-- Tires -->
-                            <input type="radio" id="service-tires" name="service" value="Tires" class="garage-service-radio" required>
-                            <label for="service-tires" class="garage-service-card">
-                                <span class="garage-service-icon dashicons dashicons-marker"></span>
-                                <span class="garage-service-title">Tires</span>
-                                <span class="garage-service-sub">Installation, rotation, balancing</span>
-                            </label>
-
-                            <!-- Brakes -->
-                            <input type="radio" id="service-brakes" name="service" value="Brakes" class="garage-service-radio" required>
-                            <label for="service-brakes" class="garage-service-card">
-                                <span class="garage-service-icon dashicons dashicons-controls-pause"></span>
-                                <span class="garage-service-title">Brakes</span>
-                                <span class="garage-service-sub">Pads, rotors & inspection</span>
                             </label>
 
                             <!-- Air Conditioning / Heating -->
