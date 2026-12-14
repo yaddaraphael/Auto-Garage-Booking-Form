@@ -2,7 +2,7 @@
 /*
 Plugin Name: Auto Garage Booking Form
 Description: Popup step-by-step booking form for an auto garage (Arvid's).
-Version: 1.4.0
+Version: 1.4.1
 Author: Yadda
 */
 
@@ -40,7 +40,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-css',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.css',
             [],
-            '1.4.0'
+            '1.4.1'
         );
 
         // JS
@@ -48,7 +48,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-js',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.js',
             ['jquery'],
-            '1.4.0',
+            '1.4.1',
             true
         );
     }
