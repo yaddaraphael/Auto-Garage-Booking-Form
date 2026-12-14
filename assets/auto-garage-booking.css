@@ -56,7 +56,7 @@
     max-width: 720px;
     width: 100%;
     border-radius: 10px;
-    padding: 26px 30px 30px;
+    padding: 20px 24px 22px;
     position: relative;
     box-shadow: 0 0 24px rgba(0,0,0,0.25);
     max-height: 90vh;
@@ -79,13 +79,13 @@
 
 .garage-step h2 {
     margin-top: 0;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     color: #111827;
 }
 
 .garage-step h3 {
-    margin-top: 24px;
-    margin-bottom: 8px;
+    margin-top: 14px;
+    margin-bottom: 6px;
     color: #111827;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .garage-required-note {
-    margin: -10px 0 14px;
+    margin: -8px 0 10px;
     color: #6b7280;
     font-size: 12px;
 }
@@ -113,14 +113,14 @@
 .garage-services-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 7px;
+    margin-bottom: 12px;
 }
 
 .garage-service-card {
     background: #ffffff;
     border-radius: 6px;
-    padding: 10px 12px;
+    padding: 7px 9px;
     display: flex;
     gap: 10px;
     align-items: flex-start;
@@ -143,7 +143,7 @@
 }
 
 .garage-service-sub {
-    font-size: 12px;
+    font-size: 11px;
     color: #555;
 }
 
@@ -177,26 +177,26 @@
 
 .garage-field {
     display: block;
-    margin-bottom: 12px;
-    font-size: 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
     color: #111827;
 }
 
 .garage-field input,
 .garage-field textarea {
     width: 100%;
-    padding: 8px 10px;
+    padding: 6px 8px;
     border-radius: 4px;
     border: 1px solid #cfd2dc;
-    margin-top: 4px;
-    font-size: 14px;
+    margin-top: 3px;
+    font-size: 13px;
     box-sizing: border-box;
     background: #ffffff;
 }
 
 .garage-field textarea {
     resize: vertical;
-    min-height: 80px;
+    min-height: 54px;
 }
 
 .garage-help-text {
@@ -211,8 +211,12 @@
 .garage-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.garage-vehicle-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 @media (max-width: 640px) {
@@ -222,47 +226,10 @@
     .garage-columns {
         grid-template-columns: 1fr;
     }
-}
 
-/* Dropoff / pickup pills */
-
-.garage-toggle {
-    margin-bottom: 16px;
-}
-
-.garage-pill {
-    display: inline-flex;
-    align-items: center;
-    margin-right: 10px;
-    cursor: pointer;
-    position: relative;
-}
-
-.garage-pill input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-}
-
-.garage-pill span {
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid #cfd2dc;
-    background: #ffffff;
-    font-size: 14px;
-    color: #111827;
-}
-
-.garage-pill input:checked + span {
-    background: var(--garage-green);
-    color: #ffffff;
-    border-color: var(--garage-green);
-}
-
-.garage-pill input:focus-visible + span {
-    outline: 2px solid #111827;
-    outline-offset: 2px;
+    .garage-vehicle-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 /* Footer buttons */
@@ -271,11 +238,11 @@
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 8px;
 }
 
 .garage-footer button {
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 4px;
     border: 1px solid transparent;
     cursor: pointer;

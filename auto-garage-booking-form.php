@@ -2,7 +2,7 @@
 /*
 Plugin Name: Auto Garage Booking Form
 Description: Popup step-by-step booking form for an auto garage (Arvid's).
-Version: 1.2.0
+Version: 1.3.0
 Author: Yadda
 */
 
@@ -40,7 +40,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-css',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.css',
             [],
-            '1.2.0'
+            '1.3.0'
         );
 
         // JS
@@ -48,7 +48,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-js',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.js',
             ['jquery'],
-            '1.2.0',
+            '1.3.0',
             true
         );
     }
@@ -222,30 +222,14 @@ class Auto_Garage_Booking_Form {
 
                         <div class="garage-columns">
                             <label class="garage-field">
-                                Email Address <span class="garage-required-mark" aria-hidden="true">*</span>
-                                <input type="email" id="garage-email" name="email" required>
+                                Email Address (Optional)
+                                <input type="email" id="garage-email" name="email">
                             </label>
 
                             <label class="garage-field">
                                 Phone Number <span class="garage-required-mark" aria-hidden="true">*</span>
                                 <input type="tel" id="garage-phone" name="phone" placeholder="Enter your phone number" required>
                                 <span class="garage-help-text">We may contact you to confirm your appointment.</span>
-                            </label>
-                        </div>
-
-                        <h3>
-                            Drop Off or Pickup?
-                            <span class="garage-required-mark" aria-hidden="true">*</span>
-                        </h3>
-
-                        <div class="garage-toggle">
-                            <label class="garage-pill">
-                                <input type="radio" name="delivery_type" value="Drop Off" required>
-                                <span>Drop Off</span>
-                            </label>
-                            <label class="garage-pill">
-                                <input type="radio" name="delivery_type" value="Pickup" required>
-                                <span>Pickup</span>
                             </label>
                         </div>
 
@@ -268,7 +252,7 @@ class Auto_Garage_Booking_Form {
 
                         <h3>Vehicle Details (Optional)</h3>
 
-                        <div class="garage-columns">
+                        <div class="garage-columns garage-vehicle-columns">
                             <label class="garage-field">
                                 Year
                                 <input type="text" id="garage-year" name="vehicle_year" placeholder="e.g. 2018">
@@ -321,7 +305,6 @@ class Auto_Garage_Booking_Form {
         // Sanitize inputs
         $service       = isset($_POST['service'])       ? sanitize_text_field($_POST['service'])       : '';
         $phone         = isset($_POST['phone'])         ? sanitize_text_field($_POST['phone'])         : '';
-        $delivery_type = isset($_POST['delivery_type']) ? sanitize_text_field($_POST['delivery_type']) : '';
         $date          = isset($_POST['date'])          ? sanitize_text_field($_POST['date'])          : '';
         $time          = isset($_POST['time'])          ? sanitize_text_field($_POST['time'])          : '';
         $comments      = isset($_POST['comments'])      ? sanitize_textarea_field($_POST['comments'])  : '';
@@ -337,12 +320,10 @@ class Auto_Garage_Booking_Form {
         if (
             $service === '' ||
             $phone === '' ||
-            $delivery_type === '' ||
             $date === '' ||
             $time === '' ||
             $first_name === '' ||
-            $last_name === '' ||
-            !is_email($email)
+            $last_name === ''
         ) {
             wp_die(
                 __('Please complete all required booking fields and try again.', 'auto-garage-booking'),
@@ -362,7 +343,6 @@ class Auto_Garage_Booking_Form {
         $message = "New appointment request for Arvid's:\n\n"
                  . "Service: {$service}\n"
                  . "Phone: {$phone}\n"
-                 . "Type: {$delivery_type}\n"
                  . "Date: {$date}\n"
                  . "Time: {$time}\n"
                  . "Comments: {$comments}\n\n"
