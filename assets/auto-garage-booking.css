@@ -89,10 +89,25 @@
     color: #111827;
 }
 
+.garage-required-mark,
+.garage-required-note span {
+    color: #c62828;
+    font-weight: 700;
+}
+
+.garage-required-note {
+    margin: -10px 0 14px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
 /* Service cards */
 
 .garage-service-radio {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .garage-services-grid {
@@ -139,10 +154,23 @@
     background-color: #f8fff8;
 }
 
+.garage-service-radio:focus-visible + .garage-service-card {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+}
+
 .garage-service-icon {
     font-size: 22px;
     line-height: 1;
     margin-top: 2px;
+}
+
+.garage-service-error {
+    min-height: 20px;
+    margin: -8px 0 4px;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 /* Inputs */
@@ -207,10 +235,14 @@
     align-items: center;
     margin-right: 10px;
     cursor: pointer;
+    position: relative;
 }
 
 .garage-pill input {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .garage-pill span {
@@ -226,6 +258,11 @@
     background: var(--garage-green);
     color: #ffffff;
     border-color: var(--garage-green);
+}
+
+.garage-pill input:focus-visible + span {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
 }
 
 /* Footer buttons */

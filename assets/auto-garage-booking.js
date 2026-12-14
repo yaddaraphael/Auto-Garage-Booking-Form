@@ -20,8 +20,7 @@ jQuery(function ($) {
             form[0].reset();
         }
 
-        // Clear summary box
-        $('#garage-summary').empty();
+        $('.garage-service-error').text('');
 
         modal.addClass('is-open').attr('aria-hidden', 'false');
         showStep(1);
@@ -50,27 +49,17 @@ jQuery(function ($) {
         const next = $(this).data('next');
         if (!next) return;
 
-        showStep(next);
-
-        // When reaching Step 4 → Build Summary
-        if (parseInt(next, 10) === 4) {
-            const summaryHtml = `
-                <p><strong>Service:</strong> ${$('input[name="service"]:checked').val() || ''}</p>
-                <p><strong>Phone:</strong> ${$('#garage-phone').val()}</p>
-                <p><strong>Type:</strong> ${$('input[name="delivery_type"]:checked').val() || ''}</p>
-                <p><strong>Date:</strong> ${$('#garage-date').val()}</p>
-                <p><strong>Time:</strong> ${$('#garage-time').val()}</p>
-                <p><strong>Comments:</strong> ${$('#garage-comments').val()}</p>
-                <p><strong>Name:</strong> ${$('#garage-first-name').val()} ${$('#garage-last-name').val()}</p>
-                <p><strong>Email:</strong> ${$('#garage-email').val()}</p>
-                <p><strong>Vehicle:</strong> 
-                    ${$('#garage-year').val()} 
-                    ${$('#garage-make').val()} 
-                    ${$('#garage-model').val()}
-                </p>
-            `;
-            $('#garage-summary').html(summaryHtml);
+        if (!$('input[name="service"]:checked').length) {
+            $('.garage-service-error').text('Please select a service to continue.');
+            return;
         }
+
+        $('.garage-service-error').text('');
+        showStep(next);
+    });
+
+    $(document).on('change', 'input[name="service"]', function () {
+        $('.garage-service-error').text('');
     });
 
     // Back Step Handler

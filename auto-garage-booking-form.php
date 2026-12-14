@@ -2,7 +2,7 @@
 /*
 Plugin Name: Auto Garage Booking Form
 Description: Popup step-by-step booking form for an auto garage (Arvid's).
-Version: 1.1.0
+Version: 1.2.0
 Author: Yadda
 */
 
@@ -40,7 +40,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-css',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.css',
             [],
-            '1.1.0'
+            '1.2.0'
         );
 
         // JS
@@ -48,7 +48,7 @@ class Auto_Garage_Booking_Form {
             'auto-garage-booking-js',
             plugin_dir_url(__FILE__) . 'assets/auto-garage-booking.js',
             ['jquery'],
-            '1.1.0',
+            '1.2.0',
             true
         );
     }
@@ -95,14 +95,18 @@ class Auto_Garage_Booking_Form {
                         </label>
                     </div>
 
-                    <!-- STEP 1: Service + phone -->
+                    <!-- STEP 1: Service selection -->
                     <div class="garage-step" data-step="1">
-                        <h2>Select Your Service</h2>
+                        <h2>
+                            Select Your Service
+                            <span class="garage-required-mark" aria-hidden="true">*</span>
+                        </h2>
+                        <p class="garage-required-note"><span aria-hidden="true">*</span> Required field</p>
 
                         <div class="garage-services-grid">
 
                             <!-- ICBC inspections -->
-                            <input type="radio" id="service-icbc" name="service" value="ICBC Inspections" class="garage-service-radio">
+                            <input type="radio" id="service-icbc" name="service" value="ICBC Inspections" class="garage-service-radio" required>
                             <label for="service-icbc" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-visibility"></span>
                                 <span class="garage-service-title">ICBC Inspections</span>
@@ -110,7 +114,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Exhaust Systems -->
-                            <input type="radio" id="service-exhaust" name="service" value="Exhaust Systems" class="garage-service-radio">
+                            <input type="radio" id="service-exhaust" name="service" value="Exhaust Systems" class="garage-service-radio" required>
                             <label for="service-exhaust" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-admin-network"></span>
                                 <span class="garage-service-title">Exhaust Systems</span>
@@ -118,7 +122,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Oil n Lube Services -->
-                            <input type="radio" id="service-oil" name="service" value="Oil n Lube Services" class="garage-service-radio">
+                            <input type="radio" id="service-oil" name="service" value="Oil n Lube Services" class="garage-service-radio" required>
                             <label for="service-oil" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-admin-tools"></span>
                                 <span class="garage-service-title">Oil n Lube Services</span>
@@ -126,7 +130,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Scheduled Maintenance & Tune Up -->
-                            <input type="radio" id="service-sched" name="service" value="Scheduled Maintenance & Tune Up" class="garage-service-radio">
+                            <input type="radio" id="service-sched" name="service" value="Scheduled Maintenance & Tune Up" class="garage-service-radio" required>
                             <label for="service-sched" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-update"></span>
                                 <span class="garage-service-title">Scheduled Maintenance &amp; Tune Up</span>
@@ -134,7 +138,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Engines and Transmissions -->
-                            <input type="radio" id="service-engines" name="service" value="Engines and Transmissions" class="garage-service-radio">
+                            <input type="radio" id="service-engines" name="service" value="Engines and Transmissions" class="garage-service-radio" required>
                             <label for="service-engines" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-hammer"></span>
                                 <span class="garage-service-title">Engines and Transmissions</span>
@@ -142,7 +146,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Tires -->
-                            <input type="radio" id="service-tires" name="service" value="Tires" class="garage-service-radio">
+                            <input type="radio" id="service-tires" name="service" value="Tires" class="garage-service-radio" required>
                             <label for="service-tires" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-marker"></span>
                                 <span class="garage-service-title">Tires</span>
@@ -150,7 +154,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Brakes -->
-                            <input type="radio" id="service-brakes" name="service" value="Brakes" class="garage-service-radio">
+                            <input type="radio" id="service-brakes" name="service" value="Brakes" class="garage-service-radio" required>
                             <label for="service-brakes" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-controls-pause"></span>
                                 <span class="garage-service-title">Brakes</span>
@@ -158,7 +162,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Air Conditioning / Heating -->
-                            <input type="radio" id="service-ac" name="service" value="Air Conditioning / Heating" class="garage-service-radio">
+                            <input type="radio" id="service-ac" name="service" value="Air Conditioning / Heating" class="garage-service-radio" required>
                             <label for="service-ac" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-admin-generic"></span>
                                 <span class="garage-service-title">Air Conditioning / Heating</span>
@@ -166,7 +170,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Warning Light on Dash -->
-                            <input type="radio" id="service-warning" name="service" value="Warning Light on Dash" class="garage-service-radio">
+                            <input type="radio" id="service-warning" name="service" value="Warning Light on Dash" class="garage-service-radio" required>
                             <label for="service-warning" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-warning"></span>
                                 <span class="garage-service-title">Warning Light on Dash</span>
@@ -174,7 +178,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Suspension / Steering / Alignment -->
-                            <input type="radio" id="service-susp" name="service" value="Suspension / Steering / Alignment" class="garage-service-radio">
+                            <input type="radio" id="service-susp" name="service" value="Suspension / Steering / Alignment" class="garage-service-radio" required>
                             <label for="service-susp" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-location"></span>
                                 <span class="garage-service-title">Suspension / Steering / Alignment</span>
@@ -182,7 +186,7 @@ class Auto_Garage_Booking_Form {
                             </label>
 
                             <!-- Something Else -->
-                            <input type="radio" id="service-other" name="service" value="Something Else" class="garage-service-radio">
+                            <input type="radio" id="service-other" name="service" value="Something Else" class="garage-service-radio" required>
                             <label for="service-other" class="garage-service-card">
                                 <span class="garage-service-icon dashicons dashicons-editor-help"></span>
                                 <span class="garage-service-title">Something Else</span>
@@ -190,11 +194,7 @@ class Auto_Garage_Booking_Form {
                             </label>
                         </div>
 
-                        <label class="garage-field">
-                            Phone Number
-                            <input type="tel" id="garage-phone" name="phone" placeholder="Enter your phone number" required>
-                            <span class="garage-help-text">We may contact you to confirm your appointment.</span>
-                        </label>
+                        <p class="garage-service-error" role="alert" aria-live="polite"></p>
 
                         <div class="garage-footer">
                             <button type="button" class="garage-next garage-primary" data-next="2">
@@ -203,9 +203,40 @@ class Auto_Garage_Booking_Form {
                         </div>
                     </div>
 
-                    <!-- STEP 2: Dropoff / pickup + date / time + comments -->
+                    <!-- STEP 2: All appointment and customer details -->
                     <div class="garage-step" data-step="2" style="display:none;">
-                        <h2>Drop Off or Pickup?</h2>
+                        <h2>Complete Your Booking</h2>
+                        <p class="garage-required-note"><span aria-hidden="true">*</span> Required fields</p>
+
+                        <div class="garage-columns">
+                            <label class="garage-field">
+                                First Name <span class="garage-required-mark" aria-hidden="true">*</span>
+                                <input type="text" id="garage-first-name" name="first_name" required>
+                            </label>
+
+                            <label class="garage-field">
+                                Last Name <span class="garage-required-mark" aria-hidden="true">*</span>
+                                <input type="text" id="garage-last-name" name="last_name" required>
+                            </label>
+                        </div>
+
+                        <div class="garage-columns">
+                            <label class="garage-field">
+                                Email Address <span class="garage-required-mark" aria-hidden="true">*</span>
+                                <input type="email" id="garage-email" name="email" required>
+                            </label>
+
+                            <label class="garage-field">
+                                Phone Number <span class="garage-required-mark" aria-hidden="true">*</span>
+                                <input type="tel" id="garage-phone" name="phone" placeholder="Enter your phone number" required>
+                                <span class="garage-help-text">We may contact you to confirm your appointment.</span>
+                            </label>
+                        </div>
+
+                        <h3>
+                            Drop Off or Pickup?
+                            <span class="garage-required-mark" aria-hidden="true">*</span>
+                        </h3>
 
                         <div class="garage-toggle">
                             <label class="garage-pill">
@@ -220,12 +251,12 @@ class Auto_Garage_Booking_Form {
 
                         <div class="garage-columns">
                             <label class="garage-field">
-                                Date
+                                Date <span class="garage-required-mark" aria-hidden="true">*</span>
                                 <input type="date" id="garage-date" name="date" required>
                             </label>
 
                             <label class="garage-field">
-                                Time
+                                Time <span class="garage-required-mark" aria-hidden="true">*</span>
                                 <input type="time" id="garage-time" name="time" required>
                             </label>
                         </div>
@@ -233,33 +264,6 @@ class Auto_Garage_Booking_Form {
                         <label class="garage-field">
                             Additional Comments
                             <textarea id="garage-comments" name="comments" rows="3" placeholder="Anything you'd like us to know?"></textarea>
-                        </label>
-
-                        <div class="garage-footer">
-                            <button type="button" class="garage-back" data-back="1">&larr; Back</button>
-                            <button type="button" class="garage-next garage-primary" data-next="3">Next &rarr;</button>
-                        </div>
-                    </div>
-
-                    <!-- STEP 3: Customer + vehicle (optional) -->
-                    <div class="garage-step" data-step="3" style="display:none;">
-                        <h2>Your Details</h2>
-
-                        <div class="garage-columns">
-                            <label class="garage-field">
-                                First Name
-                                <input type="text" id="garage-first-name" name="first_name" required>
-                            </label>
-
-                            <label class="garage-field">
-                                Last Name
-                                <input type="text" id="garage-last-name" name="last_name" required>
-                            </label>
-                        </div>
-
-                        <label class="garage-field">
-                            Email Address
-                            <input type="email" id="garage-email" name="email" required>
                         </label>
 
                         <h3>Vehicle Details (Optional)</h3>
@@ -280,18 +284,7 @@ class Auto_Garage_Booking_Form {
                         </div>
 
                         <div class="garage-footer">
-                            <button type="button" class="garage-back" data-back="2">&larr; Back</button>
-                            <button type="button" class="garage-next garage-primary" data-next="4">Review &rarr;</button>
-                        </div>
-                    </div>
-
-                    <!-- STEP 4: Summary + submit -->
-                    <div class="garage-step" data-step="4" style="display:none;">
-                        <h2>Appointment Summary</h2>
-                        <div id="garage-summary" class="garage-summary-box"></div>
-
-                        <div class="garage-footer">
-                            <button type="button" class="garage-back" data-back="3">&larr; Back</button>
+                            <button type="button" class="garage-back" data-back="1">&larr; Back</button>
                             <button type="submit" id="garage-submit" class="garage-primary">
                                 Confirm Appointment
                             </button>
@@ -339,6 +332,24 @@ class Auto_Garage_Booking_Form {
         $vehicle_year  = isset($_POST['vehicle_year'])  ? sanitize_text_field($_POST['vehicle_year'])  : '';
         $vehicle_make  = isset($_POST['vehicle_make'])  ? sanitize_text_field($_POST['vehicle_make'])  : '';
         $vehicle_model = isset($_POST['vehicle_model']) ? sanitize_text_field($_POST['vehicle_model']) : '';
+
+        // Enforce required fields on the server as well as in the browser.
+        if (
+            $service === '' ||
+            $phone === '' ||
+            $delivery_type === '' ||
+            $date === '' ||
+            $time === '' ||
+            $first_name === '' ||
+            $last_name === '' ||
+            !is_email($email)
+        ) {
+            wp_die(
+                __('Please complete all required booking fields and try again.', 'auto-garage-booking'),
+                __('Incomplete Booking', 'auto-garage-booking'),
+                ['response' => 400]
+            );
+        }
 
         // Determine recipient from settings (fallback to admin email)
         $to_email = trim( get_option('garage_booking_notification_email') );
